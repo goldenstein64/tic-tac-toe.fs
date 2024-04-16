@@ -8,7 +8,7 @@ let getMoveOnce
   (mark: Mark)
   (board: Board)
   : Result<int, Messages.IOMessages> =
-  let moveStr = conn.prompt Messages.MSG_PromptMove ([| mark |])
+  let moveStr = conn.prompt Messages.MSG_PromptMove [| mark |]
 
   try
     let move = int moveStr - 1
