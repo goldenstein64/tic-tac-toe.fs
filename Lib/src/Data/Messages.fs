@@ -19,7 +19,7 @@ type IOMessages =
   | ERR_Occupied
 
 type Connection<'t when 't: comparison> =
-  { print: 't -> obj array -> unit
-    prompt: 't -> obj array -> string }
+  abstract print: 't -> obj array -> unit
+  abstract prompt: 't -> obj array -> string
 
 type Connection = Connection<IOMessages>
