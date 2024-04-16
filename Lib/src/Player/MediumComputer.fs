@@ -6,23 +6,20 @@ open TicTacToe.Data.Types
 
 let getWinningMoves (mark: Mark) (board: Board) : int list =
   let patternWon (mark: Mark) (board: Board) (pattern: int list) : int option =
-    let mapBoard = Board.get board
-
     let markCount: int =
       pattern
-      |> List.map mapBoard
-      |> List.filter ((=) (Some mark))
-      |> List.length
+      |> Seq.map (Board.get board)
+      |> Seq.filter ((=) (Some mark))
+      |> Seq.length
 
     if markCount = 2 then
-      pattern |> List.map mapBoard |> List.findIndex ((=) None) |> Some
+      pattern |> List.find (Board.canMark board) |> Some
     else
       None
 
   Board.winPatterns |> Array.toList |> List.choose (patternWon mark board)
 
-let getBlockingMoves (mark: Mark) : Board -> int list =
-  mark |> Mark.other |> getWinningMoves
+let getBlockingMoves: Mark -> Board -> int list = Mark.other >> getWinningMoves
 
 let trappingMovesMap: int list array =
   let patternsWith (pos: int) : int list =
