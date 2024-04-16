@@ -3,5 +3,6 @@
 	"editor.insertSpaces": true,
 	"editor.stickyTabStops": true,
 	"FSharp.indentationSize": 2,
-	"editor.formatOnSave": true
+	"editor.formatOnSave": true,
+	"editor.tabSize": 2
 }

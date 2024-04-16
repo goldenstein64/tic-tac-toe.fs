@@ -4,9 +4,9 @@ open System
 open TicTacToe.Data.Types
 open TicTacToe.Data
 
-let getMove (moveRNG: Random) (_mark: Mark) (board: Board): int =
+let getMove (moveRNG: Random) (_mark: Mark) (board: Board) : int =
   let validPositions =
-    { 0 .. 9 }
+    { 0..9 }
     |> Seq.map (Board.get board)
     |> Seq.indexed
     |> Seq.filter (fun (i, b) -> b = None)

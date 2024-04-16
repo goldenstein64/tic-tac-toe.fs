@@ -18,9 +18,8 @@ type IOMessages =
   | ERR_OutOfRange
   | ERR_Occupied
 
-type Connection<'t when 't : comparison> = {
-  print: 't -> obj array -> unit
-  prompt: 't -> obj array -> string
-}
+type Connection<'t when 't: comparison> =
+  { print: 't -> obj array -> unit
+    prompt: 't -> obj array -> string }
 
 type Connection = Connection<IOMessages>

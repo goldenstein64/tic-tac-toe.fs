@@ -4,10 +4,10 @@ open TicTacToe.Data.Types
 
 let other mark =
   match mark with
-    | X -> O
-    | O -> X
+  | X -> O
+  | O -> X
 
-let all = [X; O]
+let all = [ X; O ]
 
 let toString mark =
   match mark with
