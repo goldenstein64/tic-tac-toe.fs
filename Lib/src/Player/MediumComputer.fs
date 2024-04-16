@@ -32,23 +32,23 @@ let trappingMovesMap: int list array =
   { 0..9 } |> Seq.map patternsWith |> Seq.toArray
 
 let getTrappingMoves (mark: Mark) (board: Board) : int list =
-  let meetsAll preds x = Seq.forall (fun p -> p x) preds
+  let meetsAll preds x = Seq.forall ((|>) x) preds
 
   let isTrappingPattern (checkPos: int) (pattern: int list) : bool =
     pattern
-    |> Seq.filter (fun pos -> pos <> checkPos)
+    |> Seq.filter ((<>) checkPos)
     |> Seq.map (Array.get board)
     |> meetsAll [ Seq.contains (Some mark); Seq.contains None ]
 
   let getTrapCount (pos: int) : int =
     trappingMovesMap[pos]
-    |> List.map (Array.get Board.winPatterns)
-    |> List.filter (isTrappingPattern pos)
-    |> List.length
+    |> Seq.map (Array.get Board.winPatterns)
+    |> Seq.filter (isTrappingPattern pos)
+    |> Seq.length
 
   { 0..9 }
   |> Seq.filter (Board.canMark board)
-  |> Seq.filter (getTrapCount >> (<) 1)
+  |> Seq.filter (getTrapCount >> fun cnt -> cnt > 1)
   |> Seq.toList
 
 let private getAvailableMoves
