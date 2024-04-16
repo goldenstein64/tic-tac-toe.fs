@@ -4,18 +4,21 @@ open System
 open TicTacToe.Data
 open TicTacToe.Data.Types
 
-let patternWon (mark: Mark) (board: Board) (pattern: int list) : int option =
-  let mapBoard = Board.get board
-
-  let markCount: int =
-    pattern |> List.map mapBoard |> List.filter ((=) (Some mark)) |> List.length
-
-  if markCount = 2 then
-    pattern |> List.map mapBoard |> List.findIndex ((=) None) |> Some
-  else
-    None
-
 let getWinningMoves (mark: Mark) (board: Board) : int list =
+  let patternWon (mark: Mark) (board: Board) (pattern: int list) : int option =
+    let mapBoard = Board.get board
+
+    let markCount: int =
+      pattern
+      |> List.map mapBoard
+      |> List.filter ((=) (Some mark))
+      |> List.length
+
+    if markCount = 2 then
+      pattern |> List.map mapBoard |> List.findIndex ((=) None) |> Some
+    else
+      None
+
   Board.winPatterns |> Array.toList |> List.choose (patternWon mark board)
 
 let getBlockingMoves (mark: Mark) : Board -> int list =
