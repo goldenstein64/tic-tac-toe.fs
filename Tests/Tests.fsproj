@@ -19,6 +19,7 @@
     <ProjectReference Include="../Lib/Lib.fsproj" />
     <Compile Include="src/Util/MockConnection.fs" />
     <Compile Include="src/Data/Board.fs" />
+    <Compile Include="src/Data/Mark.fs" />
     <Compile Include="src/Tests.fs" />
   </ItemGroup>
 
