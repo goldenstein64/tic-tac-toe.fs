@@ -29,10 +29,10 @@ let rec isFull (board: Board) = Array.forall (Option.isSome) board
 
 let rec isEmpty (board: Board) = Array.forall (Option.isNone) board
 
-let canMark (board: Board) (pos: int) : bool = board[pos] = None
-
 let isMarkedWith (board: Board) (pos: int) (mark: Mark option) : bool =
   pos >= 0 && pos < size && board[pos] = mark
+
+let canMark (board: Board) (pos: int) : bool = isMarkedWith board pos None
 
 let won (board: Board) (mark) =
   let patternWon patt =
