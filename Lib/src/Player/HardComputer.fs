@@ -116,6 +116,9 @@ let getMoves (mark: Mark) (board: Board) : int list =
   |> Seq.toList
 
 let getMove (moveRNG: Random) (mark: Mark) (board: Board) : int =
-  let moves = getMoves mark board
+  if Board.isEmpty board then
+    moveRNG.Next Board.size
+  else
+    let moves = getMoves mark board
 
-  moves[moveRNG.Next moves.Length]
+    moves[moveRNG.Next moves.Length]
