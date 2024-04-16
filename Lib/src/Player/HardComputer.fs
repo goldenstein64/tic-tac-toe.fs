@@ -99,15 +99,21 @@ and judge (mark: Mark) (board: Board) : int =
   | None -> judgeNonTerminal mark board
 
 let getMoves (mark: Mark) (board: Board) : int list =
-  let otherMark = Mark.other mark
+  let control = controls mark
   let reconcile = reconcilers mark
+  let otherMark = Mark.other mark
+
   let allActions = simpleActions board
 
   let scores = allActions |> Seq.map (resultOf board mark >> judge otherMark)
 
+  let bestScore = Seq.fold reconcile control scores
 
-  let bestScore = Seq.reduce reconcile scores
-  scores |> Seq.filter ((=) bestScore) |> List.ofSeq
+  scores
+  |> Seq.zip allActions
+  |> Seq.filter (snd >> (=) bestScore)
+  |> Seq.map fst
+  |> Seq.toList
 
 let getMove (moveRNG: Random) (mark: Mark) (board: Board) : int =
   let moves = getMoves mark board
