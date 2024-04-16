@@ -49,7 +49,7 @@ let toString (board: Board) : string =
     seq {
       yield Seq.head values
 
-      for v in Seq.take 1 values do
+      for v in Seq.skip 1 values do
         yield sep
         yield v
     }
