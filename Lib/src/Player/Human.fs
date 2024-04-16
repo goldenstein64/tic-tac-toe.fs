@@ -13,7 +13,7 @@ let getMoveOnce
   try
     let move = int moveStr - 1
 
-    if move < 0 || move > 8 then
+    if move < 0 || move >= Board.size then
       Error Messages.ERR_OutOfRange
     elif Option.isSome board[move] then
       Error Messages.ERR_Occupied
