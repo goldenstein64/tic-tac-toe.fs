@@ -48,11 +48,12 @@ module resultOf =
       let emptyIndexes: int array =
         initial
         |> Seq.indexed
-        |> Seq.filter (fun (_, m) -> m = None)
+        |> Seq.filter (snd >> (=) None)
         |> Seq.map fst
         |> Array.ofSeq
 
       if Array.length emptyIndexes <> 0 then
+        Assert.InRange(Array.length emptyIndexes, 1, Board.size)
         initial, emptyIndexes
       else
         generateInitialValues ()
@@ -60,12 +61,11 @@ module resultOf =
     seq {
       for _ in 1..trials do
 
-        let initial, emptyValues = generateInitialValues ()
+        let initial, emptyIndexes = generateInitialValues ()
 
-        Assert.InRange(Array.length emptyValues, 1, Board.size)
-        let chosenIndex = emptyValues[RNG.Next(Array.length emptyValues)]
+        let chosenIndex = emptyIndexes[RNG.Next(Array.length emptyIndexes)]
 
-        let expected = Array.copy initial
+        let expected = Board.copy initial
         let chosenMark = if RNG.Next(2) = 0 then Mark.X else Mark.O
         expected[chosenIndex] <- Some chosenMark
 

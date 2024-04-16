@@ -29,6 +29,8 @@ let rec isFull (board: Board) = Array.forall (Option.isSome) board
 
 let rec isEmpty (board: Board) = Array.forall (Option.isNone) board
 
+let copy: Board -> Board = Array.copy
+
 let isMarkedWith (board: Board) (pos: int) (mark: Mark option) : bool =
   pos >= 0 && pos < size && board[pos] = mark
 
