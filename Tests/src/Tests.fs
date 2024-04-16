@@ -7,10 +7,4 @@ open TicTacToe.Data
 open TicTacToe.Tests.Util
 
 [<Fact>]
-let ``My test`` () =
-  let connection: MockConnection<Messages.IOMessages> =
-    MockConnection [ "H"; "C" ]
-
-  let app = Application connection
-  let players = app.choosePlayers ()
-  Assert.True(true)
+let ``My test`` () = Assert.True(true)

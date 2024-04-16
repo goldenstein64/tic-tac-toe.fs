@@ -4,6 +4,8 @@ open TicTacToe.Data.Types
 
 let empty: Board = [| None; None; None; None; None; None; None; None; None |]
 
+let size = 9
+
 let winPatterns: int list array =
   [| [ 0; 1; 2 ]
      [ 3; 4; 5 ]
@@ -14,6 +16,15 @@ let winPatterns: int list array =
      [ 0; 4; 8 ]
      [ 2; 4; 6 ] |]
 
+let ofString (pattern: string) : Board =
+  let charToMark (c: char) : Mark option =
+    match c with
+    | 'X' -> Some Mark.X
+    | 'O' -> Some Mark.O
+    | _ -> None
+
+  pattern |> Seq.take size |> Seq.map charToMark |> Array.ofSeq
+
 let rec isFull (board: Board) = Array.forall (Option.isSome) board
 
 let rec isEmpty (board: Board) = Array.forall (Option.isNone) board
@@ -21,7 +32,7 @@ let rec isEmpty (board: Board) = Array.forall (Option.isNone) board
 let canMark (board: Board) (pos: int) : bool = board[pos] = None
 
 let isMarkedWith (board: Board) (pos: int) (mark: Mark option) : bool =
-  board[pos] = mark
+  pos >= 0 && pos < size && board[pos] = mark
 
 let won (board: Board) (mark) =
   let patternWon patt =
