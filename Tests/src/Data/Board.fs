@@ -64,28 +64,28 @@ module isFull =
 module isMarkedWith =
   [<Fact>]
   let ``false on bad position`` () =
-    Assert.False(Board.isMarkedWith Board.empty -1 None)
-    Assert.True(Board.isMarkedWith Board.empty 0 None)
-    Assert.True(Board.isMarkedWith Board.empty 1 None)
-    Assert.True(Board.isMarkedWith Board.empty 7 None)
-    Assert.True(Board.isMarkedWith Board.empty 8 None)
-    Assert.False(Board.isMarkedWith Board.empty 9 None)
+    Assert.False(Board.isMarkedWith Board.empty None -1)
+    Assert.True(Board.isMarkedWith Board.empty None 0)
+    Assert.True(Board.isMarkedWith Board.empty None 1)
+    Assert.True(Board.isMarkedWith Board.empty None 7)
+    Assert.True(Board.isMarkedWith Board.empty None 8)
+    Assert.False(Board.isMarkedWith Board.empty None 9)
 
   [<Fact>]
   let ``matches on mark`` () =
     let board = Board.ofString "XO,XO,XO,"
 
-    Assert.True(Board.isMarkedWith board 0 (Some Mark.X))
-    Assert.False(Board.isMarkedWith board 0 (Some Mark.O))
-    Assert.False(Board.isMarkedWith board 0 None)
+    Assert.True(Board.isMarkedWith board (Some Mark.X) 0)
+    Assert.False(Board.isMarkedWith board (Some Mark.O) 0)
+    Assert.False(Board.isMarkedWith board None 0)
 
-    Assert.False(Board.isMarkedWith board 1 (Some Mark.X))
-    Assert.True(Board.isMarkedWith board 1 (Some Mark.O))
-    Assert.False(Board.isMarkedWith board 1 None)
+    Assert.False(Board.isMarkedWith board (Some Mark.X) 1)
+    Assert.True(Board.isMarkedWith board (Some Mark.O) 1)
+    Assert.False(Board.isMarkedWith board None 1)
 
-    Assert.False(Board.isMarkedWith board 2 (Some Mark.X))
-    Assert.False(Board.isMarkedWith board 2 (Some Mark.O))
-    Assert.True(Board.isMarkedWith board 2 None)
+    Assert.False(Board.isMarkedWith board (Some Mark.X) 2)
+    Assert.False(Board.isMarkedWith board (Some Mark.O) 2)
+    Assert.True(Board.isMarkedWith board None 2)
 
 module canMark =
   [<Fact>]
