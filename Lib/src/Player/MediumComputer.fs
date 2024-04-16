@@ -26,7 +26,7 @@ let trappingMovesMap: int list array =
     Board.winPatterns
     |> Array.toList
     |> List.indexed
-    |> List.filter (fun (_, pattern) -> List.contains pos pattern)
+    |> List.filter (snd >> List.contains pos)
     |> List.map fst
 
   { 0..9 } |> Seq.map patternsWith |> Seq.toArray

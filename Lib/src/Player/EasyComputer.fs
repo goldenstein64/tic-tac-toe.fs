@@ -6,11 +6,6 @@ open TicTacToe.Data
 
 let getMove (moveRNG: Random) (_mark: Mark) (board: Board) : int =
   let validPositions =
-    { 0..9 }
-    |> Seq.map (Board.get board)
-    |> Seq.indexed
-    |> Seq.filter (fun (i, b) -> b = None)
-    |> Seq.map fst
-    |> Seq.toArray
+    { 0 .. Board.size } |> Seq.filter (Board.canMark board) |> Seq.toArray
 
   validPositions[moveRNG.Next validPositions.Length]

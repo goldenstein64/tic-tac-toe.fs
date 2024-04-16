@@ -64,10 +64,10 @@ let symmetricActions (board: Board) : int seq option =
   |> Seq.tryHead
 
 let simpleActions (board: Board) : int seq =
-  { 0..9 } |> Seq.filter (Board.canMark board)
+  Seq.filter (Board.canMark board) { 0 .. Board.size }
 
 let actions (board: Board) : int seq =
-  [ symmetricActions; simpleActions >> Some ] |> Seq.pick (fun f -> f board)
+  Seq.pick ((|>) board) [ symmetricActions; Some << simpleActions ]
 
 let resultOf (board: Board) (mark: Mark) (action: int) : Board =
   let newBoard: Board = Array.copy board
@@ -86,7 +86,7 @@ let rec judgeNonTerminal (mark: Mark) (board: Board) : int =
   let otherMark = Mark.other mark
 
   let reconcileFolder (value: int) (newBoard: Board) : int =
-    newBoard |> judge otherMark |> reconcile value
+    reconcile value (judge otherMark newBoard)
 
   board
   |> actions
@@ -101,12 +101,10 @@ and judge (mark: Mark) (board: Board) : int =
 let getMoves (mark: Mark) (board: Board) : int list =
   let otherMark = Mark.other mark
   let reconcile = reconcilers mark
+  let allActions = simpleActions board
 
-  let scores =
-    board
-    |> simpleActions
-    |> Seq.map (resultOf board mark)
-    |> Seq.map (judge otherMark)
+  let scores = allActions |> Seq.map (resultOf board mark >> judge otherMark)
+
 
   let bestScore = Seq.reduce reconcile scores
   scores |> Seq.filter ((=) bestScore) |> List.ofSeq
