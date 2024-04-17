@@ -89,7 +89,7 @@ module isMarkedWith =
 
 module canMark =
   [<Fact>]
-  let ``matches on null`` () =
+  let ``matches on None`` () =
     let board = Board.ofString "XO,XO,XO,"
 
     Assert.False(Board.canMark board 0)
