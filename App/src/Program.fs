@@ -20,8 +20,8 @@ type ConsoleConnection<'t when 't: comparison>(map: Map<'t, string>) =
 
 let messages =
   Map
-    [ (MSG_ChoosePlayer, "Is Player {0} a human or computer? [H/C]: ")
-      (MSG_ChooseComputer, "What difficulty is Computer {0}? [E/M/H]: ")
+    [ (MSG_PromptPlayer, "Is Player {0} a human or computer? [H/C]: ")
+      (MSG_PromptComputer, "What difficulty is Computer {0}? [E/M/H]: ")
       (MSG_Board, "{0}")
       (MSG_PlayerWon, "Player {0} won!")
       (MSG_Tied, "There was a tie!")

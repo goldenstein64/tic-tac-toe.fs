@@ -9,7 +9,7 @@ type Player = Mark -> Board -> int
 
 type Application(conn: Messages.Connection) =
   let chooseComputerOnce (mark: Mark) : Player option =
-    match conn.prompt Messages.MSG_ChooseComputer [| mark |] with
+    match conn.prompt Messages.MSG_PromptComputer [| mark |] with
     | "E" -> Some <| EasyComputer.getMove (Random())
     | "M" -> Some <| MediumComputer.getMove (Random())
     | "H" -> Some <| HardComputer.getMove (Random())
@@ -18,7 +18,7 @@ type Application(conn: Messages.Connection) =
       None
 
   let choosePlayerOnce (mark: Mark) : Player option =
-    match conn.prompt Messages.MSG_ChoosePlayer [| mark |] with
+    match conn.prompt Messages.MSG_PromptPlayer [| mark |] with
     | "H" -> Human.getMove conn |> Some
     | "C" -> chooseComputerOnce mark
     | _ ->

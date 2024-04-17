@@ -2,8 +2,8 @@ module TicTacToe.Data.Messages
 
 type IOMessages =
   // Application messages
-  | MSG_ChoosePlayer
-  | MSG_ChooseComputer
+  | MSG_PromptPlayer
+  | MSG_PromptComputer
   | MSG_Board
   | MSG_PlayerWon
   | MSG_Tied
