@@ -7,27 +7,7 @@ open TicTacToe.Player
 
 type Player = Mark -> Board -> int
 
-type GameResult =
-  | Winner of Mark
-  | Tie
-  | Continue
-
 type Application(conn: Messages.Connection) =
-  let rec playGameHelper
-    (board: Board)
-    (players: list<Mark * Player>)
-    : GameResult =
-    match players with
-    | [] -> Continue
-    | (mark, player) :: rest ->
-      let move = player mark board
-      board[move] <- Some mark
-      do conn.print Messages.MSG_Board [| Board.toString board |]
-
-      if Board.won board mark then Winner mark
-      elif Board.isFull board then Tie
-      else playGameHelper board rest
-
   let chooseComputerOnce (mark: Mark) : Player option =
     match conn.prompt Messages.MSG_ChooseComputer [| mark |] with
     | "E" -> Some <| EasyComputer.getMove (Random())
@@ -50,17 +30,26 @@ type Application(conn: Messages.Connection) =
     | Some player -> player
     | None -> this.choosePlayer mark
 
-  member this.choosePlayers() : list<Mark * Player> =
-    List.zip Mark.all (List.map this.choosePlayer Mark.all)
+  member this.choosePlayers() : seq<Mark * Player> =
+    let players = Mark.all |> Seq.map this.choosePlayer |> Seq.zip Mark.all
+
+    seq {
+      while true do
+        yield! players
+    }
 
   member this.playGame
     (board: Board)
-    (players: list<Mark * Player>)
+    (players: seq<Mark * Player>)
     : Mark option =
-    match playGameHelper board players with
-    | Continue -> this.playGame board players
-    | Tie -> None
-    | Winner mark -> Some mark
+    let mark, player = Seq.head players
+    let move = player mark board
+    board[move] <- Some mark
+    do conn.print Messages.MSG_Board [| Board.toString board |]
+
+    if Board.won board mark then Some mark
+    elif Board.isFull board then None
+    else this.playGame board (Seq.tail players)
 
   member this.displayWinner(maybeMark: Mark option) : unit =
     match maybeMark with
