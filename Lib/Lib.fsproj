@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
+  <PropertyGroup Label="Project Settings">
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <RootNamespace>TicTacToe</RootNamespace>
   </PropertyGroup>
-  <ItemGroup>
+
+  <ItemGroup Label="Project Files">
     <Compile Include="src/Data/Messages.fs" />
     <Compile Include="src/Data/Types.fs" />
     <Compile Include="src/Data/Mark.fs" />

@@ -1,15 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
+  <PropertyGroup Label="Project Settings">
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Label="Application">
     <Compile Include="src/Program.fs" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Label="Dependencies">
     <ProjectReference Include="../Lib/Lib.fsproj" />
   </ItemGroup>
 

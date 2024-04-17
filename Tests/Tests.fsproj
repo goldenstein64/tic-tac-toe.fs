@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
+  <PropertyGroup Label="Project Settings">
     <TargetFramework>net8.0</TargetFramework>
 
     <IsPackable>false</IsPackable>
@@ -8,14 +8,14 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Label="xUnit Libraries">
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="xunit" Version="2.5.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Label="Tests and Test Subject">
     <ProjectReference Include="../Lib/Lib.fsproj" />
     <Compile Include="src/Util/MockConnection.fs" />
     <Compile Include="src/Data/Board.fs" />
