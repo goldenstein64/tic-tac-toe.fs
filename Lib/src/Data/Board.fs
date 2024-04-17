@@ -36,15 +36,15 @@ let isMarkedWith (board: Board) (mark: Mark option) (pos: int) : bool =
 
 let canMark (board: Board) : int -> bool = isMarkedWith board None
 
-let won (board: Board) (mark) =
-  let patternWon patt =
-    patt
+let won (board: Board) (mark: Mark) : bool =
+  let patternWon pattern =
+    pattern
     |> List.map (Array.get board)
     |> List.forall (fun e -> e.IsSome && e.Value = mark)
 
   Array.exists patternWon winPatterns
 
-let get (board: Board) (i: int) = board[i]
+let get (board: Board) (i: int) : Mark option = board[i]
 
 let toString (board: Board) : string =
   let intersperse (sep: 't) (values: 't seq) : 't seq =
