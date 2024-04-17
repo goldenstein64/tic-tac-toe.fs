@@ -31,6 +31,19 @@ type Application(conn: Messages.Connection) =
       do conn.print Messages.ERR_InvalidComputer Array.empty
       None
 
+  let rec playGameHelper
+    (board: Board)
+    (players: seq<Mark * Player>)
+    : Mark option =
+    let mark, player = Seq.head players
+    let move = player mark board
+    board[move] <- Some mark
+    do conn.print Messages.MSG_Board [| Board.toString board |]
+
+    if Board.won board mark then Some mark
+    elif Board.isFull board then None
+    else playGameHelper board (Seq.tail players)
+
   member this.choosePlayerOnce(mark: Mark) : PlayerType option =
     match conn.prompt Messages.MSG_PromptPlayer [| mark |] with
     | "H" -> Some Human
@@ -60,14 +73,8 @@ type Application(conn: Messages.Connection) =
     (board: Board)
     (players: seq<Mark * Player>)
     : Mark option =
-    let mark, player = Seq.head players
-    let move = player mark board
-    board[move] <- Some mark
     do conn.print Messages.MSG_Board [| Board.toString board |]
-
-    if Board.won board mark then Some mark
-    elif Board.isFull board then None
-    else this.playGame board (Seq.tail players)
+    playGameHelper board players
 
   member this.displayWinner(maybeMark: Mark option) : unit =
     match maybeMark with
