@@ -7,13 +7,10 @@ open TicTacToe.Data.Types
 let getWinningMoves (mark: Mark) (board: Board) : int list =
   let patternWon (mark: Mark) (board: Board) (pattern: int list) : int option =
     let markCount: int =
-      pattern
-      |> Seq.map (Board.get board)
-      |> Seq.filter ((=) (Some mark))
-      |> Seq.length
+      pattern |> Seq.filter (Board.isMarkedWith board (Some mark)) |> Seq.length
 
     if markCount = 2 then
-      pattern |> List.find (Board.canMark board) |> Some
+      List.tryFind (Board.canMark board) pattern
     else
       None
 
