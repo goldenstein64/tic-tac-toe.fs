@@ -7,31 +7,49 @@ open TicTacToe.Player
 
 type Player = Mark -> Board -> int
 
+type PlayerType =
+  | Human
+  | EasyComputer
+  | MediumComputer
+  | HardComputer
+
+
 type Application(conn: Messages.Connection) =
-  let chooseComputerOnce (mark: Mark) : Player option =
+  let createPlayer (playerType: PlayerType) : Player =
+    match playerType with
+    | Human -> Human.getMove conn
+    | EasyComputer -> EasyComputer.getMove (Random())
+    | MediumComputer -> MediumComputer.getMove (Random())
+    | HardComputer -> HardComputer.getMove (Random())
+
+  let chooseComputerOnce (mark: Mark) : PlayerType option =
     match conn.prompt Messages.MSG_PromptComputer [| mark |] with
-    | "E" -> Some <| EasyComputer.getMove (Random())
-    | "M" -> Some <| MediumComputer.getMove (Random())
-    | "H" -> Some <| HardComputer.getMove (Random())
+    | "E" -> Some EasyComputer
+    | "M" -> Some MediumComputer
+    | "H" -> Some HardComputer
     | _ ->
       do conn.print Messages.ERR_InvalidComputer Array.empty
       None
 
-  let choosePlayerOnce (mark: Mark) : Player option =
+  member this.choosePlayerOnce(mark: Mark) : PlayerType option =
     match conn.prompt Messages.MSG_PromptPlayer [| mark |] with
-    | "H" -> Human.getMove conn |> Some
+    | "H" -> Some Human
     | "C" -> chooseComputerOnce mark
     | _ ->
       do conn.print Messages.ERR_InvalidPlayer Array.empty
       None
 
-  member this.choosePlayer(mark: Mark) : Player =
-    match choosePlayerOnce mark with
-    | Some player -> player
+  member this.choosePlayer(mark: Mark) : PlayerType =
+    match this.choosePlayerOnce mark with
+    | Some playerType -> playerType
     | None -> this.choosePlayer mark
 
   member this.choosePlayers() : seq<Mark * Player> =
-    let players = Mark.all |> Seq.map this.choosePlayer |> Seq.zip Mark.all
+    let players =
+      Mark.all
+      |> Seq.map (this.choosePlayer >> createPlayer)
+      |> Seq.zip Mark.all
+      |> List.ofSeq
 
     seq {
       while true do
