@@ -1,4 +1,4 @@
-﻿module TicTacToeConsole
+module TicTacToeConsole.Program
 
 open TicTacToe
 open TicTacToe.Data
