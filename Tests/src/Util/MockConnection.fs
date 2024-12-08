@@ -5,7 +5,7 @@ open TicTacToe.Data.Messages
 
 type MockConnection(inputs: string list) =
   member val inputs: string list = inputs with set, get
-  member val outputs: 't list = [] with set, get
+  member val outputs: Message list = [] with set, get
 
   member this.print = (this :> Connection).print
   member this.prompt = (this :> Connection).prompt

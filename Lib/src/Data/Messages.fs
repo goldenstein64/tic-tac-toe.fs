@@ -20,8 +20,6 @@ type Message =
   | ERR_OutOfRange of string
   | ERR_Occupied of int
 
-type Connection<'t when 't: comparison> =
-  abstract print: 't -> unit
-  abstract prompt: 't -> string
-
-type Connection = Connection<Message>
+type Connection =
+  abstract print: Message -> unit
+  abstract prompt: Message -> string
