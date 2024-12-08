@@ -36,7 +36,8 @@ module won =
 
 module isEmpty =
   [<Fact>]
-  let ``detects empty`` () = Assert.True(Board.isEmpty Board.empty)
+  let ``detects empty`` () =
+    Assert.True(Board.isEmpty (Board.empty ()))
 
   [<Fact>]
   let ``detects non-empty`` () =
@@ -64,12 +65,12 @@ module isFull =
 module isMarkedWith =
   [<Fact>]
   let ``false on bad position`` () =
-    Assert.False(Board.isMarkedWith Board.empty None -1)
-    Assert.True(Board.isMarkedWith Board.empty None 0)
-    Assert.True(Board.isMarkedWith Board.empty None 1)
-    Assert.True(Board.isMarkedWith Board.empty None 7)
-    Assert.True(Board.isMarkedWith Board.empty None 8)
-    Assert.False(Board.isMarkedWith Board.empty None 9)
+    Assert.False(Board.isMarkedWith (Board.empty ()) None -1)
+    Assert.True(Board.isMarkedWith (Board.empty ()) None 0)
+    Assert.True(Board.isMarkedWith (Board.empty ()) None 1)
+    Assert.True(Board.isMarkedWith (Board.empty ()) None 7)
+    Assert.True(Board.isMarkedWith (Board.empty ()) None 8)
+    Assert.False(Board.isMarkedWith (Board.empty ()) None 9)
 
   [<Fact>]
   let ``matches on mark`` () =

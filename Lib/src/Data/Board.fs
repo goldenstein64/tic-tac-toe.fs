@@ -2,7 +2,8 @@ module TicTacToe.Data.Board
 
 open TicTacToe.Data.Types
 
-let empty: Board = [| None; None; None; None; None; None; None; None; None |]
+let empty () : Board =
+  [| None; None; None; None; None; None; None; None; None |]
 
 let size = 9
 

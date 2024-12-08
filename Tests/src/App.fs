@@ -219,7 +219,7 @@ module playGame =
     let human1 = Human.getMove conn
     let human2 = Human.getMove conn
     let players = Map.ofList [ (Mark.X, human1); (Mark.O, human2) ]
-    let board = Board.copy Board.empty
+    let board = Board.empty ()
 
     let winner = playGame app board players
 
@@ -252,7 +252,7 @@ module playGame =
     let computer1 = MediumComputer.getMove (Random())
     let computer2 = MediumComputer.getMove (Random())
     let players = Map [ (Mark.X, computer1); (Mark.O, computer2) ]
-    let board = Board.copy Board.empty
+    let board = Board.empty ()
 
     playGame app board players |> ignore
 
