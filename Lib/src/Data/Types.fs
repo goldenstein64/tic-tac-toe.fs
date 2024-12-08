@@ -5,3 +5,5 @@ type Mark =
   | O
 
 type Board = Mark option array
+
+type EndedResult = { winner: Mark option }

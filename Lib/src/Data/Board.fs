@@ -44,6 +44,11 @@ let won (board: Board) (mark: Mark) : bool =
 
   Array.exists patternWon winPatterns
 
+let ended (board: Board) (mark: Mark) : EndedResult option =
+  if won board mark then Some { winner = Some mark }
+  else if isFull board then Some { winner = None }
+  else None
+
 let get (board: Board) (i: int) : Mark option = board[i]
 
 let toString (board: Board) : string =
