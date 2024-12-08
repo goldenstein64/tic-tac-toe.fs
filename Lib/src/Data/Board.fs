@@ -64,11 +64,10 @@ let toString (board: Board) : string =
   let strMaybeMark (index: int, maybeMark: Mark option) : string =
     match maybeMark with
     | Some mark -> Mark.toString mark
-    | None -> string index
+    | None -> string (index + 1)
 
-  let strRow (row: Mark option array) : string =
+  let strRow (row: (int * Mark option) array) : string =
     row
-    |> Seq.indexed
     |> Seq.map strMaybeMark
     |> intersperse " | "
     |> fun value ->
@@ -80,6 +79,7 @@ let toString (board: Board) : string =
     |> String.concat ""
 
   board
+  |> Seq.indexed
   |> Seq.chunkBySize 3
   |> Seq.map strRow
   |> intersperse "-----------"
