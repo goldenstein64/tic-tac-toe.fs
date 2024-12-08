@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup Label="Application">
+    <Compile Include="src/ConsoleConnection.fs" />
     <Compile Include="src/Program.fs" />
   </ItemGroup>
 
