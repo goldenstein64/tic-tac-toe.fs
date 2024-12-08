@@ -23,8 +23,7 @@
     <Compile Include="src/Player/Human.fs" />
     <Compile Include="src/Player/HardComputer.fs" />
     <Compile Include="src/Player/CommonTactics.fs" />
-    <Compile Include="src/Application.fs" />
-    <Compile Include="src/Tests.fs" />
+    <Compile Include="src/App.fs" />
   </ItemGroup>
 
 </Project>

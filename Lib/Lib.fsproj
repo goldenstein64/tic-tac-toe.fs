@@ -14,6 +14,6 @@
     <Compile Include="src/Player/EasyComputer.fs" />
     <Compile Include="src/Player/MediumComputer.fs" />
     <Compile Include="src/Player/HardComputer.fs" />
-    <Compile Include="src/Application.fs" />
+    <Compile Include="src/App.fs" />
   </ItemGroup>
 </Project>

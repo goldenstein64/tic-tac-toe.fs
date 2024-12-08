@@ -1,5 +1,5 @@
 ﻿open System
-open TicTacToe.Application
+open TicTacToe
 open TicTacToe.Data
 open TicTacToe.Data.Messages
 
@@ -35,6 +35,6 @@ let messages =
 
 let connection = ConsoleConnection messages
 
-let app = Application connection
+let app = { App.conn = connection }
 
-app.choosePlayers () |> app.playGame Board.empty |> app.displayWinner
+App.choosePlayers app |> App.playGame app Board.empty |> App.displayWinner app
