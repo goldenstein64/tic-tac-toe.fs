@@ -2,10 +2,10 @@ module TicTacToe.Data.Board
 
 open TicTacToe.Data.Types
 
-let empty () : Board =
-  [| None; None; None; None; None; None; None; None; None |]
 
 let size = 9
+
+let empty () : Board = Seq.replicate size None |> Array.ofSeq
 
 let winPatterns: int list array =
   [| [ 0; 1; 2 ]
