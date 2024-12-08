@@ -15,7 +15,6 @@ type MockConnection(inputs: string list) =
       this.outputs <- message :: this.outputs
 
     member this.prompt(message: Message) : string =
-      printfn "%A" this.inputs
       let result = List.head this.inputs
       this.inputs <- List.tail this.inputs
       this.print message
