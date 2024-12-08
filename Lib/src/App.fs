@@ -44,35 +44,29 @@ let rec choosePlayer (app: App) (mark: Mark) : PlayerType =
   | Some playerType -> playerType
   | None -> choosePlayer app mark
 
-let choosePlayers (app: App) : seq<Mark * Player> =
-  let players =
-    Mark.all
-    |> Seq.map (choosePlayer app >> createPlayer app)
-    |> Seq.zip Mark.all
-    |> List.ofSeq
-
-  seq {
-    while true do
-      yield! players
-  }
+let choosePlayers (app: App) : Map<Mark, Player> =
+  Mark.all
+  |> Seq.map (choosePlayer app >> createPlayer app)
+  |> Seq.zip Mark.all
+  |> Map.ofSeq
 
 let playGame
   (app: App)
   (board: Board)
-  (players: seq<Mark * Player>)
+  (players: Map<Mark, Player>)
   : Mark option =
-  let rec playGameHelper (players: seq<Mark * Player>) : Mark option =
-    let mark, player = Seq.head players
+  let rec playGameHelper (mark: Mark) : Mark option =
+    let player = Map.find mark players
     let move = player mark board
     board[move] <- Some mark
     do app.conn.print Messages.MSG_Board [| Board.toString board |]
 
     if Board.won board mark then Some mark
     elif Board.isFull board then None
-    else playGameHelper (Seq.tail players)
+    else playGameHelper (Mark.other mark)
 
   do app.conn.print Messages.MSG_Board [| Board.toString board |]
-  playGameHelper players
+  playGameHelper X
 
 let displayWinner (app: App) (maybeMark: Mark option) : unit =
   match maybeMark with
