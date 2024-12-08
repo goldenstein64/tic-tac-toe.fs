@@ -1,25 +1,27 @@
 module TicTacToe.Data.Messages
 
-type IOMessages =
+open TicTacToe.Data.Types
+
+type Message =
   // Application messages
-  | MSG_PromptPlayer
-  | MSG_PromptComputer
-  | MSG_Board
-  | MSG_PlayerWon
+  | MSG_PromptPlayer of Mark
+  | MSG_PromptComputer of Mark
+  | MSG_Board of Board
+  | MSG_PlayerWon of Mark
   | MSG_Tied
 
-  | ERR_InvalidPlayer
-  | ERR_InvalidComputer
+  | ERR_InvalidPlayer of string
+  | ERR_InvalidComputer of string
 
   // Human messages
-  | MSG_PromptMove
+  | MSG_PromptMove of Mark
 
-  | ERR_NotANumber
-  | ERR_OutOfRange
-  | ERR_Occupied
+  | ERR_NotANumber of string
+  | ERR_OutOfRange of string
+  | ERR_Occupied of int
 
 type Connection<'t when 't: comparison> =
-  abstract print: 't -> obj array -> unit
-  abstract prompt: 't -> obj array -> string
+  abstract print: 't -> unit
+  abstract prompt: 't -> string
 
-type Connection = Connection<IOMessages>
+type Connection = Connection<Message>

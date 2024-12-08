@@ -17,8 +17,8 @@ module choosePlayerOnce =
 
     let chosenPlayer = choosePlayerOnce app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer; MSG_PromptComputer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X; MSG_PromptComputer Mark.X ],
       List.rev conn.outputs
     )
 
@@ -31,8 +31,8 @@ module choosePlayerOnce =
 
     let chosenPlayer = choosePlayerOnce app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer; MSG_PromptComputer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X; MSG_PromptComputer Mark.X ],
       List.rev conn.outputs
     )
 
@@ -45,8 +45,8 @@ module choosePlayerOnce =
 
     let chosenPlayer = choosePlayerOnce app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer; MSG_PromptComputer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X; MSG_PromptComputer Mark.X ],
       List.rev conn.outputs
     )
 
@@ -59,7 +59,10 @@ module choosePlayerOnce =
 
     let chosenPlayer = choosePlayerOnce app Mark.X
 
-    Assert.Equal<IOMessages list>([ MSG_PromptPlayer ], List.rev conn.outputs)
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X ],
+      List.rev conn.outputs
+    )
 
     Assert.Equal(Some Human, chosenPlayer)
 
@@ -70,8 +73,10 @@ module choosePlayerOnce =
 
     let chosenPlayer = choosePlayerOnce app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer; MSG_PromptComputer; ERR_InvalidComputer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X
+        MSG_PromptComputer Mark.X
+        ERR_InvalidComputer "@" ],
       List.rev conn.outputs
     )
 
@@ -84,8 +89,8 @@ module choosePlayerOnce =
 
     let chosenPlayer = choosePlayerOnce app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer; ERR_InvalidPlayer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X; ERR_InvalidPlayer "@" ],
       List.rev conn.outputs
     )
 
@@ -100,8 +105,10 @@ module choosePlayer =
 
     let chosenPlayer = choosePlayer app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer; ERR_InvalidPlayer; MSG_PromptPlayer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X
+        ERR_InvalidPlayer "#"
+        MSG_PromptPlayer Mark.X ],
       List.rev conn.outputs
     )
 
@@ -114,11 +121,11 @@ module choosePlayer =
 
     let chosenPlayer = choosePlayer app Mark.X
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer
-        MSG_PromptComputer
-        ERR_InvalidComputer
-        MSG_PromptPlayer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X
+        MSG_PromptComputer Mark.X
+        ERR_InvalidComputer "@"
+        MSG_PromptPlayer Mark.X ],
       List.rev conn.outputs
     )
 
@@ -132,16 +139,16 @@ module choosePlayers =
 
     choosePlayers app |> ignore
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer
-        ERR_InvalidPlayer
-        MSG_PromptPlayer
-        MSG_PromptComputer
-        MSG_PromptPlayer
-        ERR_InvalidPlayer
-        MSG_PromptPlayer
-        ERR_InvalidPlayer
-        MSG_PromptPlayer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X
+        ERR_InvalidPlayer "@"
+        MSG_PromptPlayer Mark.X
+        MSG_PromptComputer Mark.X
+        MSG_PromptPlayer Mark.O
+        ERR_InvalidPlayer "@"
+        MSG_PromptPlayer Mark.O
+        ERR_InvalidPlayer "@"
+        MSG_PromptPlayer Mark.O ],
       List.rev conn.outputs
     )
 
@@ -152,19 +159,19 @@ module choosePlayers =
 
     choosePlayers app |> ignore
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_PromptPlayer
-        MSG_PromptComputer
-        ERR_InvalidComputer
-        MSG_PromptPlayer
-        MSG_PromptComputer
-        MSG_PromptPlayer
-        ERR_InvalidPlayer
-        MSG_PromptPlayer
-        MSG_PromptComputer
-        ERR_InvalidComputer
-        MSG_PromptPlayer
-        MSG_PromptComputer ],
+    Assert.Equal<Message list>(
+      [ MSG_PromptPlayer Mark.X
+        MSG_PromptComputer Mark.X
+        ERR_InvalidComputer "@"
+        MSG_PromptPlayer Mark.X
+        MSG_PromptComputer Mark.X
+        MSG_PromptPlayer Mark.O
+        ERR_InvalidPlayer "@"
+        MSG_PromptPlayer Mark.O
+        MSG_PromptComputer Mark.O
+        ERR_InvalidComputer "@"
+        MSG_PromptPlayer Mark.O
+        MSG_PromptComputer Mark.O ],
       List.rev conn.outputs
     )
 
@@ -176,7 +183,7 @@ module displayWinner =
 
     displayWinner app None
 
-    Assert.Equal<IOMessages list>([ MSG_Tied ], conn.outputs)
+    Assert.Equal<Message list>([ MSG_Tied ], conn.outputs)
 
   [<Fact>]
   let ``win on mark X`` () =
@@ -185,7 +192,7 @@ module displayWinner =
 
     displayWinner app (Some Mark.X)
 
-    Assert.Equal<IOMessages list>([ MSG_PlayerWon ], conn.outputs)
+    Assert.Equal<Message list>([ MSG_PlayerWon Mark.X ], conn.outputs)
 
 
   [<Fact>]
@@ -195,7 +202,7 @@ module displayWinner =
 
     displayWinner app (Some Mark.O)
 
-    Assert.Equal<IOMessages list>([ MSG_PlayerWon ], conn.outputs)
+    Assert.Equal<Message list>([ MSG_PlayerWon Mark.O ], conn.outputs)
 
 module playGame =
   let repeat source =
@@ -211,29 +218,29 @@ module playGame =
 
     let human1 = Human.getMove conn
     let human2 = Human.getMove conn
-    let players = [ human1; human2 ] |> List.zip Mark.all |> repeat
+    let players = Map.ofList [ (Mark.X, human1); (Mark.O, human2) ]
     let board = Board.copy Board.empty
 
     let winner = playGame app board players
 
     Assert.Equal(Some Mark.X, winner)
 
-    Assert.Equal<IOMessages list>(
-      [ MSG_Board
-        MSG_PromptMove
-        MSG_Board
-        MSG_PromptMove
-        MSG_Board
-        MSG_PromptMove
-        MSG_Board
-        MSG_PromptMove
-        MSG_Board
-        MSG_PromptMove
-        MSG_Board
-        MSG_PromptMove
-        MSG_Board
-        MSG_PromptMove
-        MSG_Board ],
+    Assert.Equal<Message list>(
+      [ MSG_Board board
+        MSG_PromptMove Mark.X
+        MSG_Board board
+        MSG_PromptMove Mark.O
+        MSG_Board board
+        MSG_PromptMove Mark.X
+        MSG_Board board
+        MSG_PromptMove Mark.O
+        MSG_Board board
+        MSG_PromptMove Mark.X
+        MSG_Board board
+        MSG_PromptMove Mark.O
+        MSG_Board board
+        MSG_PromptMove Mark.X
+        MSG_Board board ],
       List.rev conn.outputs
     )
 
@@ -244,9 +251,9 @@ module playGame =
 
     let computer1 = MediumComputer.getMove (Random())
     let computer2 = MediumComputer.getMove (Random())
-    let players = [ computer1; computer2 ] |> List.zip Mark.all |> repeat
+    let players = Map [ (Mark.X, computer1); (Mark.O, computer2) ]
     let board = Board.copy Board.empty
 
     playGame app board players |> ignore
 
-    Assert.Contains(MSG_Board, conn.outputs)
+    Assert.Contains(MSG_Board board, conn.outputs)

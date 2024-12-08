@@ -6,8 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup Label="Project Files">
-    <Compile Include="src/Data/Messages.fs" />
     <Compile Include="src/Data/Types.fs" />
+    <Compile Include="src/Data/Messages.fs" />
     <Compile Include="src/Data/Mark.fs" />
     <Compile Include="src/Data/Board.fs" />
     <Compile Include="src/Player/Human.fs" />

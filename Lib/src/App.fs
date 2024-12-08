@@ -23,20 +23,20 @@ let createPlayer (app: App) (playerType: PlayerType) : Player =
   | HardComputer -> HardComputer.getMove (Random())
 
 let chooseComputerOnce (app: App) (mark: Mark) : PlayerType option =
-  match app.conn.prompt Messages.MSG_PromptComputer [| mark |] with
+  match app.conn.prompt (Messages.MSG_PromptComputer mark) with
   | "E" -> Some EasyComputer
   | "M" -> Some MediumComputer
   | "H" -> Some HardComputer
-  | _ ->
-    do app.conn.print Messages.ERR_InvalidComputer Array.empty
+  | input ->
+    do app.conn.print (Messages.ERR_InvalidComputer input)
     None
 
 let choosePlayerOnce (app: App) (mark: Mark) : PlayerType option =
-  match app.conn.prompt Messages.MSG_PromptPlayer [| mark |] with
+  match app.conn.prompt (Messages.MSG_PromptPlayer mark) with
   | "H" -> Some Human
   | "C" -> chooseComputerOnce app mark
-  | _ ->
-    do app.conn.print Messages.ERR_InvalidPlayer Array.empty
+  | input ->
+    do app.conn.print (Messages.ERR_InvalidPlayer input)
     None
 
 let rec choosePlayer (app: App) (mark: Mark) : PlayerType =
@@ -59,16 +59,16 @@ let playGame
     let player = Map.find mark players
     let move = player mark board
     board[move] <- Some mark
-    do app.conn.print Messages.MSG_Board [| Board.toString board |]
+    do app.conn.print (Messages.MSG_Board board)
 
     if Board.won board mark then Some mark
     elif Board.isFull board then None
     else playGameHelper (Mark.other mark)
 
-  do app.conn.print Messages.MSG_Board [| Board.toString board |]
+  do app.conn.print (Messages.MSG_Board board)
   playGameHelper X
 
 let displayWinner (app: App) (maybeMark: Mark option) : unit =
   match maybeMark with
-  | None -> do app.conn.print Messages.MSG_Tied Array.empty
-  | Some mark -> do app.conn.print Messages.MSG_PlayerWon [| mark |]
+  | None -> do app.conn.print Messages.MSG_Tied
+  | Some mark -> do app.conn.print (Messages.MSG_PlayerWon mark)

@@ -3,37 +3,34 @@ open TicTacToe
 open TicTacToe.Data
 open TicTacToe.Data.Messages
 
-type ConsoleConnection<'t when 't: comparison>(map: Map<'t, string>) =
-  member this.format (message: 't) (args: obj array) : string =
-    String.Format(Map.find message map, args)
+type ConsoleConnection() =
+  let format (message: Message) : string =
+    match message with
+    | MSG_PromptPlayer mark -> $"Is Player {mark} a human or computer? [H/C]: "
+    | MSG_PromptComputer mark ->
+      $"What difficulty is Computer {mark}? [E/M/H]: "
+    | MSG_Board board -> $"{board}"
+    | MSG_PlayerWon mark -> $"Player {mark} won!"
+    | MSG_Tied -> $"There was a tie!"
+    | ERR_InvalidPlayer input -> $"'{input}' is not a valid player!"
+    | ERR_InvalidComputer input -> $"'{input}' is not a valid computer!"
+    | MSG_PromptMove mark -> $"Pick a move, Player {mark} [1-9]: "
+    | ERR_NotANumber input -> $"'{input}' is not a number!"
+    | ERR_OutOfRange input -> $"'{input}' is not in the range of 0-9!"
+    | ERR_Occupied choice -> $"Slot {choice} is occupied!"
 
-  member this.print = (this :> Connection<'t>).print
-  member this.prompt = (this :> Connection<'t>).prompt
+  member this.print = (this :> Connection).print
+  member this.prompt = (this :> Connection).prompt
 
-  interface Connection<'t> with
-    member this.print (message: 't) (args: obj array) : unit =
-      do Console.WriteLine(this.format message args)
+  interface Connection with
+    member this.print(message: Message) : unit =
+      do Console.WriteLine(format message)
 
-    member this.prompt (message: 't) (args: obj array) : string =
-      do Console.Write(this.format message args)
+    member this.prompt(message: Message) : string =
+      do Console.Write(format message)
       Console.ReadLine()
 
-let messages =
-  Map
-    [ (MSG_PromptPlayer, "Is Player {0} a human or computer? [H/C]: ")
-      (MSG_PromptComputer, "What difficulty is Computer {0}? [E/M/H]: ")
-      (MSG_Board, "{0}")
-      (MSG_PlayerWon, "Player {0} won!")
-      (MSG_Tied, "There was a tie!")
-      (ERR_InvalidPlayer, "This is not a valid player!")
-      (ERR_InvalidComputer, "This is not a valid computer!")
-
-      (MSG_PromptMove, "Pick a move, Player {0} [1-9]: ")
-      (ERR_NotANumber, "This is not a number!")
-      (ERR_OutOfRange, "This number is not in the range of 0-9!")
-      (ERR_Occupied, "This position on the board is occupied!") ]
-
-let connection = ConsoleConnection messages
+let connection = ConsoleConnection()
 
 let app = { App.conn = connection }
 

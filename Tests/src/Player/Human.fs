@@ -4,6 +4,7 @@ open Xunit
 open TicTacToe.Player
 open TicTacToe.Data
 open TicTacToe.Data.Types
+open TicTacToe.Data.Messages
 open TicTacToe.Tests.Util
 
 module getMoveOnce =
@@ -13,7 +14,12 @@ module getMoveOnce =
     let conn = MockConnection [ "2" ]
 
     let move = Human.getMoveOnce conn Mark.X board
-    Assert.Equal([| Messages.MSG_PromptMove |], conn.outputs)
+
+    Assert.Equal<Message list>(
+      [ Messages.MSG_PromptMove Mark.X ],
+      List.rev conn.outputs
+    )
+
     Assert.Equal(Ok 1, move)
 
   [<Fact>]
@@ -23,8 +29,12 @@ module getMoveOnce =
 
     let move = Human.getMoveOnce conn Mark.X board
 
-    Assert.Equal([| Messages.MSG_PromptMove |], conn.outputs)
-    Assert.Equal(Error Messages.ERR_Occupied, move)
+    Assert.Equal<Message list>(
+      [ Messages.MSG_PromptMove Mark.X ],
+      List.rev conn.outputs
+    )
+
+    Assert.Equal(Error(Messages.ERR_Occupied 3), move)
 
   [<Fact>]
   let ``prints position out of range`` () =
@@ -33,8 +43,12 @@ module getMoveOnce =
 
     let move = Human.getMoveOnce conn Mark.X board
 
-    Assert.Equal([| Messages.MSG_PromptMove |], conn.outputs)
-    Assert.Equal(Error Messages.ERR_OutOfRange, move)
+    Assert.Equal<Message list>(
+      [ Messages.MSG_PromptMove Mark.X ],
+      List.rev conn.outputs
+    )
+
+    Assert.Equal(Error(Messages.ERR_OutOfRange "0"), move)
 
   [<Fact>]
   let ``prints out of range on huge int`` () =
@@ -43,8 +57,15 @@ module getMoveOnce =
 
     let move = Human.getMoveOnce conn Mark.X board
 
-    Assert.Equal([| Messages.MSG_PromptMove |], conn.outputs)
-    Assert.Equal(Error Messages.ERR_OutOfRange, move)
+    Assert.Equal<Message list>(
+      [ Messages.MSG_PromptMove Mark.X ],
+      List.rev conn.outputs
+    )
+
+    Assert.Equal(
+      Error(Messages.ERR_OutOfRange "9999999999999999999999999999999"),
+      move
+    )
 
   [<Fact>]
   let ``prints NaN on non-int`` () =
@@ -53,5 +74,9 @@ module getMoveOnce =
 
     let move = Human.getMoveOnce conn Mark.X board
 
-    Assert.Equal([| Messages.MSG_PromptMove |], conn.outputs)
-    Assert.Equal(Error Messages.ERR_NotANumber, move)
+    Assert.Equal<Message list>(
+      [ Messages.MSG_PromptMove Mark.X ],
+      List.rev conn.outputs
+    )
+
+    Assert.Equal(Error(Messages.ERR_NotANumber "@"), move)
