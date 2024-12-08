@@ -2,6 +2,7 @@ module TicTacToeConsole.ConsoleConnection
 
 open System
 open TicTacToe.Data.Messages
+open TicTacToe.Data
 
 type ConsoleConnection() =
   let format (message: Message) : string =
@@ -9,7 +10,7 @@ type ConsoleConnection() =
     | MSG_PromptPlayer mark -> $"Is Player {mark} a human or computer? [H/C]: "
     | MSG_PromptComputer mark ->
       $"What difficulty is Computer {mark}? [E/M/H]: "
-    | MSG_Board board -> $"{board}"
+    | MSG_Board board -> $"{Board.toString board}"
     | MSG_PlayerWon mark -> $"Player {mark} won!"
     | MSG_Tied -> $"There was a tie!"
     | ERR_InvalidPlayer input -> $"'{input}' is not a valid player!"
